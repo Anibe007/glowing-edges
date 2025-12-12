@@ -1,0 +1,65 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000; /* makes glow more visible */
+}
+
+h2{
+    font-size: 60px;
+    font-weight: 700;
+}
+
+/* MAIN CARD */
+.card {
+    position: relative;
+    height: 50vh;
+    width: 50vw;
+    background-color: #180303;
+    color: aliceblue;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* important */
+}
+
+/* 🔥 ANIMATED GLOW LAYER */
+.card::after{
+    content: '';
+    position: absolute;
+    inset: -50px; /* bigger so glow spreads */
+    background: conic-gradient(#208ad8, #208f, #00ffc8, #ff2df5, #208ad8);
+    animation: rotate 4s linear infinite;
+    filter: blur(40px); /* the actual glow */
+    z-index: 0;
+}
+
+/* INNER DARK PANEL (to hide hard gradient edges + show border cleanly) */
+.card::before{
+    content: '';
+    position: absolute;
+    inset: 5px;
+    background: #180303;
+    border-radius: 15px;
+    z-index: 1;
+}
+
+/* TEXT always above everything */
+.card h2{
+    position: relative;
+    z-index: 2;
+}
+
+/* 🔄 ROTATION ANIMATION */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
